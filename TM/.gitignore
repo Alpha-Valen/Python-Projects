@@ -2,3 +2,15 @@ tasks.txt
 __pycache__/
 *.pyc
 .vscode/
+
+# Virtual environment
+.venv/
+
+# Local database and SQLite sidecar files
+tasks.db
+tasks.db-journal
+tasks.db-wal
+tasks.db-shm
+
+# Testing artifacts
+.pytest_cache/
