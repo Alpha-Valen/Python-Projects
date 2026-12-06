@@ -2,6 +2,7 @@ tasks.txt
 __pycache__/
 *.pyc
 .vscode/
+docs/DEV_CHECKPOINT.md
 
 # Virtual environment
 .venv/
