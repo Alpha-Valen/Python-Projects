@@ -1,5 +1,11 @@
 total_failures = 0
 
+EMPTY_DESCRIPTION = 'empty_description'
+NOT_AN_INTEGER = 'not_an_integer'
+OUT_OF_RANGE = 'out_of_range'
+INVALID_STATUS = 'invalid_status'
+EMPTY_SEARCH = 'empty_search'
+
 def handle_easter_egg(value):
     special_numbers = {
         69: 'Nice! But... Not... a valid priority.',
@@ -71,4 +77,34 @@ def get_valid_status():
 
             global total_failures
             total_failures += 1
-            
+
+def validate_description(description):
+    cleaned_description = description.strip()
+    if not cleaned_description:
+        return False, None, EMPTY_DESCRIPTION
+    return True, cleaned_description, None
+
+def validate_priority(priority):
+    try:
+        numeric_value = int(priority)
+    except ValueError:
+        return False, None, NOT_AN_INTEGER
+    if 1 <= numeric_value <= 5:
+        return True, numeric_value, None
+    return False, numeric_value, OUT_OF_RANGE
+
+def validate_status(status, allow_completed=False):
+    cleaned_status = status.lower().strip()
+    if not allow_completed:
+        valid_statuses = ['not started', 'in progress']
+    else:
+        valid_statuses = ['not started', 'in progress', 'completed']
+    if cleaned_status in valid_statuses:
+        return True, cleaned_status, None
+    return False, cleaned_status, INVALID_STATUS
+
+def validate_search(search_term):
+    cleaned_search_term = search_term.strip()
+    if not cleaned_search_term:
+        return False, None, EMPTY_SEARCH
+    return True, cleaned_search_term, None
