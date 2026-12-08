@@ -24,3 +24,43 @@ def initialize_database(db_file=DB_PATH):
         ''')
         conn.commit()
 
+def insert_task(description, status, priority, created_at, updated_at, completed_at=None, db_file=DB_PATH):
+    with closing(create_connection(db_file)) as conn:
+        cursor = conn.cursor()
+        cursor.execute('''
+            INSERT INTO tasks (description, status, priority, created_at, updated_at, completed_at)
+            VALUES (?, ?, ?, ?, ?, ?)
+        ''', (description, status, priority, created_at, updated_at, completed_at))
+        conn.commit()
+        return cursor.lastrowid
+
+def get_task_by_id(task_id, db_file=DB_PATH):
+    with closing(create_connection(db_file)) as conn:
+        cursor = conn.cursor()
+        cursor.execute('SELECT * FROM tasks WHERE id = ?', (task_id,))
+        return cursor.fetchone()
+
+
+def get_all_tasks(db_file=DB_PATH):
+    with closing(create_connection(db_file)) as conn:
+        cursor = conn.cursor()
+        cursor.execute('SELECT * FROM tasks')
+        return cursor.fetchall()
+
+def update_task(task_id, description, status, priority, updated_at, completed_at,db_file=DB_PATH):
+    with closing(create_connection(db_file)) as conn:
+        cursor = conn.cursor()
+        cursor.execute('''
+            UPDATE tasks
+            SET description = ?, status = ?, priority = ?, updated_at = ?, completed_at = ?
+            WHERE id = ?
+        ''', (description, status, priority, updated_at, completed_at, task_id))
+        conn.commit()
+        return cursor.rowcount > 0
+
+def delete_task(task_id, db_file=DB_PATH):
+    with closing(create_connection(db_file)) as conn:
+        cursor = conn.cursor()
+        cursor.execute('DELETE FROM tasks WHERE id = ?', (task_id,))
+        conn.commit()
+        return cursor.rowcount > 0
