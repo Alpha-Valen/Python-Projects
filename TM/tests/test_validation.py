@@ -16,7 +16,6 @@ def test_invalid_description(description):
     ('\tRead a book\t', 'Read a book'),
 ]
 )
-
 def test_valid_description(description, expected):
     is_valid, cleaned_description, error_code = validate_description(description)
     assert is_valid
@@ -36,7 +35,6 @@ def test_invalid_priority(priority):
      ('69', 69),
      ('-1', -1),
      ('420', 420)])
-
 def test_out_of_range_priority(priority, expected):
     is_valid, numeric_value, error_code = validate_priority(priority)
     assert not is_valid
@@ -50,7 +48,6 @@ def test_out_of_range_priority(priority, expected):
      ('5', 5),
      (' 4 ', 4),
      ('+2', 2)])
-
 def test_valid_priority(priority, expected):
     is_valid, numeric_value, error_code = validate_priority(priority)
     assert is_valid
@@ -69,7 +66,6 @@ def test_valid_priority(priority, expected):
         ('\ncompleted\n', True, True, 'completed', None),
     ]
 )
-
 def test_validate_status(status, allow_completed, expected_validity, expected_value, expected_error):
     is_valid, cleaned_status, error_code = validate_status(status, allow_completed)
     assert is_valid == expected_validity
@@ -88,7 +84,6 @@ def test_validate_status(status, allow_completed, expected_validity, expected_va
         ('  Mixed Case Search  ', True, 'Mixed Case Search', None)
     ]
 )
-
 def test_validate_search(search_term, expected_validity, expected_value, expected_error):
     is_valid, cleaned_search_term, error_code = validate_search(search_term)
     assert is_valid == expected_validity
